@@ -1,24 +1,134 @@
 <!doctype html>
-<html lang="en">
+<html lang="bg">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gesture Emoji</title>
+    <title>CV Vision</title>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <main class="app">
-      <h1>Hand Gesture to Emoji</h1>
+    <header class="site-header" id="начало">
+      <nav class="nav container">
+        <a class="brand" href="#начало">CV Vision</a>
+        <div class="nav-links">
+          <a href="#за-нас">Какво е CV</a>
+          <a href="#технологии">Технологии</a>
+          <a href="#демо">Демо</a>
+          <a href="#приложения">Приложения</a>
+          <a href="#бъдеще">Бъдеще</a>
+        </div>
+      </nav>
+    </header>
 
-      <div class="video-section">
-        <video id="webcam" autoplay playsinline></video>
-      </div>
+    <main>
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+          <span class="badge">Технологията на бъдещето</span>
+          <h1>Компютърно <span>Зрение</span></h1>
+          <p>
+            Уебсайт за research of computer vision с практическа демонстрация:
+            разпознаване на жестове през камерата и визуализиране на емоджи в реално време.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#демо">Виж демото</a>
+            <a class="btn btn-secondary" href="#за-нас">Научи повече</a>
+          </div>
+        </div>
+      </section>
 
-      <div class="result-card">
-        <p><strong>Detected gesture:</strong> <span id="gesture">None</span></p>
-        <div id="emoji" class="emoji">🙂</div>
-        <p id="confidence">Confidence: -</p>
-      </div>
+      <section class="section" id="за-нас">
+        <div class="container">
+          <p class="section-label">Какво е CV</p>
+          <h2>Как компютърът „вижда“</h2>
+          <p class="section-intro left">
+            Компютърното зрение позволява на машините да анализират изображения и видео,
+            да извличат особености и да разпознават обекти, лица и жестове.
+          </p>
+          <div class="card-grid four">
+            <article class="card"><h3>Камера</h3><p>Вход на визуална информация от реалния свят.</p></article>
+            <article class="card"><h3>Обработка</h3><p>Кадрите се превръщат в числови данни за анализ.</p></article>
+            <article class="card"><h3>Модел</h3><p>Алгоритъмът открива закономерности и разпознава жестове.</p></article>
+            <article class="card"><h3>Резултат</h3><p>Системата връща предсказан жест и свързано емоджи.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="технологии">
+        <div class="container">
+          <p class="section-label">Технологии</p>
+          <h2>С какво е изграден проектът</h2>
+          <div class="card-grid three">
+            <article class="card"><h3>Vite</h3><p>Бърза среда за разработка и build за GitHub Pages.</p></article>
+            <article class="card"><h3>JavaScript</h3><p>Логика за интерфейса, камерата и взаимодействието.</p></article>
+            <article class="card"><h3>MediaPipe</h3><p>Gesture Recognizer за разпознаване на жестове в браузъра.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="демо">
+        <div class="container demo-layout">
+          <div>
+            <p class="section-label">Интерактивно демо</p>
+            <h2>Жест към емоджи в реално време</h2>
+            <p class="section-intro left">
+              Тук е основната имплементация на проекта. Браузърът взима видео поток от камерата,
+              MediaPipe разпознава жеста на ръката, а сайтът показва подходящо емоджи.
+            </p>
+            <div class="supported-list">
+              <span>🖐️ Open_Palm</span>
+              <span>✊ Closed_Fist</span>
+              <span>☝️ Pointing_Up</span>
+              <span>👍 Thumb_Up</span>
+              <span>👎 Thumb_Down</span>
+              <span>✌️ Victory</span>
+              <span>🤟 ILoveYou</span>
+            </div>
+            <button class="btn btn-primary" id="start-camera">Стартирай камерата</button>
+          </div>
+
+          <div class="demo-card">
+            <video id="webcam" autoplay playsinline muted></video>
+            <div class="result-panel">
+              <p><strong>Разпознат жест:</strong> <span id="gesture">Няма</span></p>
+              <div id="emoji" class="emoji">🙂</div>
+              <p id="confidence">Confidence: -</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="приложения">
+        <div class="container">
+          <p class="section-label">Приложения</p>
+          <h2>Къде се използва</h2>
+          <div class="card-grid two">
+            <article class="card"><h3>Медицина</h3><p>Анализ на рентгенови снимки, MRI и CT изображения.</p></article>
+            <article class="card"><h3>Автомобили</h3><p>Разпознаване на пътни знаци, пешеходци и обекти.</p></article>
+            <article class="card"><h3>Сигурност</h3><p>Разпознаване на лица, поведение и аномалии.</p></article>
+            <article class="card"><h3>AR/VR</h3><p>Проследяване на ръце и жестове за интерактивни преживявания.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="бъдеще">
+        <div class="container future-banner">
+          <div>
+            <p class="section-label">Бъдеще</p>
+            <h2>Следващи подобрения</h2>
+            <p class="section-intro left">
+              След базовото демо могат да се добавят landmarks върху ръката, по-стабилно изглаждане
+              на предсказанията, повече custom жестове и по-богата визуализация на резултатите.
+            </p>
+          </div>
+          <div class="future-tags">
+            <span>Hand landmarks</span>
+            <span>Smoothing</span>
+            <span>Custom gestures</span>
+            <span>Better UI</span>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
