@@ -7,6 +7,7 @@ const emojiText = document.getElementById('emoji')
 const confidenceText = document.getElementById('confidence')
 const startButton = document.getElementById('start-camera')
 const stopButton = document.getElementById('stop-camera')
+const scrollToTopBtn = document.getElementById('scrollToTopBtn')
 
 let gestureRecognizer
 let lastVideoTime = -1
@@ -149,3 +150,23 @@ if (stopButton) {
 }
 
 updateUI('None', 0)
+
+function handleScrollToTopVisibility() {
+  if (!scrollToTopBtn) return
+
+  if (window.scrollY > 300) {
+    scrollToTopBtn.classList.add('show')
+  } else {
+    scrollToTopBtn.classList.remove('show')
+  }
+}
+
+scrollToTopBtn?.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  })
+})
+
+window.addEventListener('scroll', handleScrollToTopVisibility)
+handleScrollToTopVisibility()
