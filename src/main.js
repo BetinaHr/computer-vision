@@ -6,10 +6,13 @@ const gestureText = document.getElementById('gesture')
 const emojiText = document.getElementById('emoji')
 const confidenceText = document.getElementById('confidence')
 const startButton = document.getElementById('start-camera')
+const stopButton = document.getElementById('stop-camera')
 
 let gestureRecognizer
 let lastVideoTime = -1
 let streamStarted = false
+let stream = null
+let animationFrameId = null
 
 const emojiMap = {
   Open_Palm: '🖐️',
@@ -23,7 +26,7 @@ const emojiMap = {
 }
 
 async function setupCamera() {
-  const stream = await navigator.mediaDevices.getUserMedia({
+  stream = await navigator.mediaDevices.getUserMedia({
     video: { facingMode: 'user' },
     audio: false
   })
@@ -36,6 +39,8 @@ async function setupCamera() {
 }
 
 async function createGestureRecognizer() {
+  if (gestureRecognizer) return
+
   const vision = await FilesetResolver.forVisionTasks(
     'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm'
   )
@@ -53,12 +58,19 @@ async function createGestureRecognizer() {
 function updateUI(name, score) {
   gestureText.textContent = name
   emojiText.textContent = emojiMap[name] || '❓'
-  confidenceText.textContent = `Confidence: ${(score * 100).toFixed(1)}%`
+
+  if (score > 0) {
+    confidenceText.textContent = `Confidence: ${(score * 100).toFixed(1)}%`
+  } else {
+    confidenceText.textContent = 'Confidence: -'
+  }
 }
 
 function predictWebcam() {
+  if (!streamStarted) return
+
   if (!gestureRecognizer || video.readyState < 2) {
-    requestAnimationFrame(predictWebcam)
+    animationFrameId = requestAnimationFrame(predictWebcam)
     return
   }
 
@@ -77,19 +89,25 @@ function predictWebcam() {
     }
   }
 
-  requestAnimationFrame(predictWebcam)
+  animationFrameId = requestAnimationFrame(predictWebcam)
 }
 
 async function startDemo() {
   if (streamStarted) return
+
   startButton.disabled = true
   startButton.textContent = 'Стартиране...'
 
   try {
     await setupCamera()
     await createGestureRecognizer()
+
     streamStarted = true
+    lastVideoTime = -1
+
     startButton.textContent = 'Камерата е активна'
+    if (stopButton) stopButton.disabled = false
+
     predictWebcam()
   } catch (error) {
     console.error(error)
@@ -100,4 +118,34 @@ async function startDemo() {
   }
 }
 
+function stopDemo() {
+  if (animationFrameId) {
+    cancelAnimationFrame(animationFrameId)
+    animationFrameId = null
+  }
+
+  if (stream) {
+    stream.getTracks().forEach((track) => track.stop())
+    stream = null
+  }
+
+  video.srcObject = null
+  streamStarted = false
+  lastVideoTime = -1
+
+  updateUI('None', 0)
+
+  startButton.disabled = false
+  startButton.textContent = 'Стартирай камерата'
+
+  if (stopButton) stopButton.disabled = true
+}
+
 startButton.addEventListener('click', startDemo)
+
+if (stopButton) {
+  stopButton.addEventListener('click', stopDemo)
+  stopButton.disabled = true
+}
+
+updateUI('None', 0)
