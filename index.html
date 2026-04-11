@@ -2,12 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>computer-vision</title>
+    <title>Gesture Emoji</title>
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <main class="app">
+      <h1>Hand Gesture to Emoji</h1>
+
+      <div class="video-section">
+        <video id="webcam" autoplay playsinline></video>
+      </div>
+
+      <div class="result-card">
+        <p><strong>Detected gesture:</strong> <span id="gesture">None</span></p>
+        <div id="emoji" class="emoji">🙂</div>
+        <p id="confidence">Confidence: -</p>
+      </div>
+    </main>
   </body>
 </html>
